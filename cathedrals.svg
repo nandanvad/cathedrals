@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="294 190 436 640" width="436" height="640" role="img" aria-labelledby="name">
+  <title id="name">Cathedrals</title>
+  <style>
+    @media (max-width: 68px) { #mark { stroke-width: 12.5 } }
+    @media (max-width: 24px) and (max-height: 24px) { #mark { display:none } #tiny { display:inline } }
+  </style>
+  <g id="mark" stroke="#ffcc09" fill="none" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="8">
+    <path d="M479 382 512 231 545 382 M473.5 387 512 342 550.5 387
+             M500 444V401Q500 387 512 379Q524 387 524 401V444Q512 442 500 444Z"/>
+    <g id="wing">
+      <path d="M473.5 333V477 M473.5 447 437 473V520
+               M437 473 411 379 384 473V701Q479 718 512 780
+               M411 379V541"/>
+      <path d="M515 786Q457 743 348 726V502Q442 533 443 638V719
+               M348 537 309 561V742L479 791C483 806 496 814 512 814"/>
+      <path d="M384 637Q384 604 401 578Q419 604 419 637V710"/>
+      <path d="M488 619A78 78 0 0 1 512 466.8
+               M481 473 512 486 M453 494 456 526 434 549
+               M456 526 483 535 M441 582 477 592 489 614
+               M477 592 494 568"/>
+    </g>
+    <use xlink:href="#wing" transform="translate(1024 0) scale(-1 1)"/>
+    <path d="M512 486V514 M512 514 541 535 530 568H494L483 535Z"/>
+    <path d="M466 731V673Q466 631 512 604Q558 631 558 673V731
+             M492 753V678Q492 659 512 646Q532 659 532 678V753"/>
+  </g>
+  <g id="tiny" display="none" stroke="#ffcc09" fill="none" stroke-width="41" stroke-linejoin="round"><path d="M448 472 512 222 576 472 M448 700V545L376 390 340 550V725L512 796 684 725V550L648 390 576 545V700"/><circle cx="512" cy="539" r="74"/></g>
+</svg>

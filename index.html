@@ -1,0 +1,82 @@
+<!doctype html><html lang=en class=booting><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cathedrals — Football Grounds</title>
+<link rel="icon" type="image/svg+xml" href="cathedrals.svg">
+<link rel=stylesheet href="style.css"><link rel=stylesheet href="archive.css">
+<link rel=stylesheet href="opening.css"><link rel=author href="credits.txt">
+<style>
+html.booting{background:#000}
+.booting body> :not(#kickoff){visibility:hidden!important}
+.booting body> :not(#kickoff),.booting body> :not(#kickoff) *,.booting body> :not(#kickoff) *::before,.booting body> :not(#kickoff) *::after,.booting #opening::before{animation-play-state:paused!important}
+#kickoff{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 44%,#161610 0%,#080909 38%,#000 75%);color:#faf9ef;transition:opacity .34s ease;user-select:none}
+#kickoff .pitch{position:relative;display:grid;place-items:center;width:min(43vw,26vh,200px);aspect-ratio:1}
+#kickoff .pitch:before{content:"";position:absolute;width:min(100vw,810px);height:1px;background:linear-gradient(90deg,transparent,#fff3 35%,transparent 45% 55%,#fff3 65%,transparent)}
+#kickoff svg{position:absolute;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffffff29}
+#kickoff .orbit{transform-origin:center;animation:lap 1.45s cubic-bezier(.4,.08,.55,.97) infinite;stroke:#ffcc09}
+#kickoff img{width:39%;height:auto;filter:drop-shadow(0 0 12px #ffcc0926)}
+#kickoff .word{font:400 clamp(30px,min(10vw,6vh),54px)/1 a,Impact,sans-serif;letter-spacing:.025em;margin:.56em 0 .5em}
+#kickoff .label{font:11px m,monospace;text-transform:uppercase;letter-spacing:.22em;color:#ffda36}
+#kickoff button{color:white;border:1px solid #fff6;padding:12px 22px;margin-top:20px}
+#kickoff button[hidden]{display:none}
+#kickoff.done{opacity:0;pointer-events:none}
+#kickoff.done .orbit{animation:none;stroke-dasharray:100 0}
+@keyframes lap{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@media(prefers-reduced-motion:reduce){#kickoff .orbit{animation:none}#kickoff{transition:none}}
+</style>
+<link rel=preload href="anton.woff2" as=font type="font/woff2" crossorigin>
+<link rel=preload href="ibm-plex-mono.woff2" as=font type="font/woff2" crossorigin>
+<link rel=modulepreload href="app.js">
+<body class=intro>
+<div id="kickoff" role="status">
+ <div class="pitch" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95"/>
+   <circle cx="100" cy="100" r="89" stroke-dasharray="0.7 3.3" pathLength="240"/>
+   <g class="orbit"><circle cx="100" cy="100" r="95" pathLength="100" stroke-width="2" stroke-dasharray="25 75"/><circle cx="100" cy="195" r="4.5" fill="#ffcc09"/></g>
+  </svg>
+  <img src="cathedrals.svg" width="436" height="640" alt="">
+ </div>
+ <div class="word">CATHEDRALS</div>
+ <div class="label">Opening the gates</div>
+ <button hidden type="button" onclick="location.reload()">Try again</button>
+</div>
+<script>
+const gate=document.getElementById('kickoff')
+const bootStart=performance.now()
+function bootError(){
+ if(!gate.isConnected||gate.classList.contains('done'))return
+ gate.querySelector('.label').textContent='Still waiting for the stadium'
+ gate.querySelector('button').hidden=false
+}
+const bootTimeout=setTimeout(bootError,18000)
+window.finishKickoff=async()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ await Promise.all([delay(reduced?0:Math.max(0,1350-(performance.now()-bootStart))),Promise.race([document.fonts.ready,delay(1500)])])
+ clearTimeout(bootTimeout)
+ requestAnimationFrame(()=>{
+  document.documentElement.classList.remove('booting')
+  gate.classList.add('done')
+  setTimeout(()=>gate.remove(),reduced?0:360)
+ })
+}
+</script>
+
+<div id=rig aria-hidden=true><div class=tower><i></i><b></b></div><div class=tower><i></i><b></b></div><div class=tower><i></i><b></b></div><div class=tower><i></i><b></b></div></div>
+<div id=opening><h1><span>Some call it a game.</span><span>They built cathedrals for it.</span></h1><button id=enter><i></i>Scroll to enter</button></div>
+<div id=selection aria-label="Choose your club"><div id=region><em></em></div><button id=worldBack><b>←</b> All countries</button><div id=reel role="group" aria-roledescription="carousel" aria-label="Clubs">
+<button aria-label="Liverpool FC"><img alt="" src="lfc.svg"></button><button aria-label="Manchester United"><img alt="" src="mufc.svg"></button></div>
+<div id=selectNav aria-hidden="true"><span><i></i><i></i></span></div></div>
+<audio id=crowd preload=auto loop src="stands.mp3"></audio><button id=audio data-i="M3 10v4m5-9v14m5-17v20m5-16v12m4-8v4">Sound off</button>
+<link rel="stylesheet" href="honours.css"><link rel="stylesheet" href="collection.css"><header><button id="home" aria-label="Cathedrals home"><strong><img src="cathedrals.svg" alt="" width="37" height="54">CATHEDRALS</strong></button>
+<nav><button data-i="M3 8q9-6 18 0v9q-9 6-18 0zM3 8q9 6 18 0M7 12v6m5-5v7m5-8v6" class=active>Stadium</button><button data-i="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2">Club history</button><button data-i="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v5m-4 1h8">Honours</button><button data-i="M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3Q12 9 8 3Z"><span>Jersey evolution</span></button></nav>
+<button id=clubs data-i="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z">All clubs</button></header>
+<main><div id=stage></div><section><div id=club></div><h1></h1><div id=city data-i="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></div><dl></dl></section>
+<div id=labels></div>
+<aside><button title="Zoom in" data-i="M5 12h14M12 5v14"></button><button title="Zoom out" data-i="M5 12h14"></button><button title="Reset camera" data-i="M3 11a9 9 0 1 1 2 7M3 5v6h6"></button><button title="Toggle stand labels" data-i="M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></button><button title="Full screen" data-i="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></button></aside>
+<footer><span data-i="M7 7v8a5 5 0 0 0 10 0V7a5 5 0 0 0-10 0M12 6v4M2 9l-2 3 2 3m20-6 2 3-2 3">Drag to rotate</span><div class=views><button class=active data-i="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10">3D View</button><button data-i="M2 5h20v14H2zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0">Top View</button></div><div class=step><button title="Previous club" data-i="M15 5l-7 7 7 7"></button><small></small><button title="Next club" data-i="M9 5l7 7-7 7"></button></div></footer>
+<article hidden></article></main><div id="hall" tabindex="-1" hidden></div>
+<div id="viewer" hidden><button class="return">All honours</button><em></em><h2></h2>
+<div class="display"><button aria-label="Previous trophy" data-i="M15 5l-7 7 7 7"></button><canvas aria-label="Drag to rotate trophy"></canvas><button aria-label="Next trophy" data-i="M9 5l7 7-7 7"></button></div>
+<div class="adjust"><button aria-label="Zoom out" data-i="M5 12h14"></button>Drag to rotate<button aria-label="Zoom in" data-i="M5 12h14M12 5v14"></button></div></div>
+<div id=archive hidden tabindex="-1" aria-label="Club history"></div><div id=jerseys hidden tabindex="-1"></div><dialog></dialog>
+<link rel=stylesheet href="world.css">
+<div id=earth hidden><div id=directory><em>European football · 12 clubs</em><h2>Choose a <br>country</h2><div id=nations></div></div><div id=orb><canvas id=planet aria-label="Interactive globe of football countries"></canvas><div id=mapHint>Drag to spin · Select a country</div></div></div>
+<script src=array.js></script><script src=geo.js></script><script type=module src=app.js onerror="bootError()"></script></html>

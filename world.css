@@ -1,0 +1,50 @@
+#selection[hidden],#earth[hidden],body.choose.world #selection,body.choose:not(.world) #earth{display:none}
+body.world #earth{position:fixed;inset:0;display:grid;grid-template-columns:34% 66%;align-items:center;padding:6vh 2vw 0 7vw;background:radial-gradient(ellipse at 69% 47%,#181e26,transparent 61%),#050607;animation:appear .5s both}
+#directory{z-index:2}
+#directory em,#region em,#mapHint,#worldBack{font:12px m;text-transform:uppercase;letter-spacing:.14em;color:var(--y)}
+#directory h2{font:clamp(46px,min(6vw,9vh),115px)/1.03 a;margin:15px 0 3vh;max-width:none}
+#nations{border-top:1px solid var(--line)}
+#nations button{width:100%;height:clamp(42px,7.5vh,94px);border-bottom:1px solid var(--line);font:clamp(19px,min(2.2vw,3.6vh),43px) a;text-transform:uppercase;justify-content:start;gap:1.45vw;padding:0 10px;letter-spacing:.025em}
+#nations img{width:29px;height:19px;object-fit:cover;border-radius:2px}
+#nations span{font:20px i;margin-left:auto;color:#888}
+#nations button.lit,#nations button:hover{background:linear-gradient(90deg,#ffda3618,transparent);color:var(--y);padding-left:20px}
+#nations button.lit span{color:var(--y)}
+#orb{position:relative;width:100%;height:89dvh}
+#planet{display:block;width:100%;height:100%;touch-action:none;mask-image:radial-gradient(ellipse closest-side,#000 91%,transparent 100%)}
+#mapHint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:#ccc;pointer-events:none}
+#region{position:absolute;top:17%;text-align:center}
+#worldBack{position:absolute;left:4vw;bottom:6vh;gap:12px}
+#worldBack b{font:22px i}
+#selection #reel{display:flex;align-items:center;justify-content:center;gap:8vw;animation:appear .6s both}
+#selection #reel button{position:relative;width:min(30vh,24vw);height:min(30vh,24vw);transform:scale(.85);filter:grayscale(.5) brightness(.64)}
+#selection #reel button.center,#selection #reel button:hover{transform:scale(1.08);filter:drop-shadow(0 14px 36px #0009)}
+#selectNav{bottom:16%}
+
+.inside main section h1.longName{font-size:clamp(40px,5vw,96px);max-width:34vw;line-height:1.05}
+@media(max-width:740px){
+ body.world #earth{padding:60px 5vw 16px;grid-template-columns:100%;grid-template-rows:minmax(170px,1fr) auto;overflow:auto}
+ #orb{grid-row:1;height:100%}#directory{padding:1vh 0}
+ #directory h2{font-size:clamp(28px,9vw,52px);margin:12px 0 16px}
+ #directory h2 br{display:none}
+ #nations{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw}
+ #nations button{height:clamp(41px,6.6vh,66px);gap:9px;font-size:18px;padding:0 3px}
+ #nations button.lit,#nations button:hover{padding-left:6px}
+ #nations img{width:20px;height:14px}#nations span{font-size:14px}
+ #mapHint{font-size:9px;bottom:0}#directory em{display:none}
+ #selection #reel button{height:37vw;width:37vw}
+ #worldBack{bottom:6%;left:50%;transform:translateX(-50%)}
+ .inside main section h1.longName{max-width:60vw;font-size:min(9vw,5vh)}
+}
+.scope{color:#a9adb4;font:13px m;margin:0 0 20px}
+
+#selection #reel{--size:min(33vh,27vw);--step:min(44vh,38vw);justify-content:flex-start;gap:calc(var(--step) - var(--size));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;touch-action:pan-x;overscroll-behavior-x:contain;cursor:grab;box-sizing:border-box;padding-inline:calc((100% - var(--size))/2)}
+#selection #reel::-webkit-scrollbar{display:none}
+#selection #reel button{flex:none;width:var(--size);height:var(--size);scroll-snap-align:center;cursor:inherit;transform:scale(.7);transition:transform .32s,filter .32s}
+#selection #reel button.center{cursor:pointer;transform:scale(1)}
+#selection #reel button:not(.center):hover{transform:scale(.78);filter:brightness(.94)}
+#selection #reel.dragging{scroll-snap-type:none;cursor:grabbing}
+#selection #reel.dragging button{pointer-events:none}
+#selectNav i{transition:background .25s,width .25s;border-radius:6px}
+#selectNav i.on{width:22px}
+@media(max-width:740px){#selection #reel{--size:min(48vw,33vh);--step:51vw}}
+@media(prefers-reduced-motion:reduce){#selection #reel button{transition:none}}

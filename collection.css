@@ -1,0 +1,103 @@
+@media(max-width:1190px){nav{gap:1vw}nav svg{display:none}}
+@media(min-width:741px) and (max-width:980px){nav{left:54%;gap:3px}nav button{font-size:12px}strong{font-size:18px}#home img{width:29px;height:43px}#clubs{padding:9px;font-size:12px}}
+@media(max-width:740px){nav{gap:0}nav button{padding-inline:3px;font-size:clamp(10px,3vw,13px)}}
+.managers,#jerseys{padding:3vh 6vw 5vh}
+.managerBar,.paging,.profileHead,.filters,.kitLabel,.kitNav{display:flex;align-items:center;gap:16px}
+.managerBar{margin-bottom:2.5vh}
+.managerBar h2,#jerseys h2{margin:0 auto 0 0;font-size:clamp(36px,4.2vw,76px);max-width:none}
+.managerBar input,.filters select{background:#191a1d;border:1px solid #ffffff30;color:white;border-radius:7px;font:14px i;padding:12px}
+.managerBar input{width:clamp(175px,22vw,330px)}
+.paging,.filters output{font:14px m;color:var(--y)}
+.paging button,.kitNav button,.expand{width:42px;height:42px;font:26px i;border:1px solid #ffffff42;border-radius:50%;color:white}
+.paging button:disabled{opacity:.23;cursor:default}
+.paging button:enabled:hover,.kitNav button:hover,.coach:hover .expand{background:var(--y);color:#111}
+.coachGrid,.kitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw}
+.coach{position:relative;height:clamp(230px,calc(41dvh - 82px),570px);background:radial-gradient(ellipse at 60% 30%,#383a3f,#111216);overflow:hidden;white-space:normal;text-align:left;animation:appear .4s both}
+.face,.badge{object-fit:cover;object-position:50% 23%;filter:grayscale(1);transition:transform .6s,filter .6s}
+.coach img,.coach:after{position:absolute;inset:0;width:100%;height:100%}
+.coach .badge{object-fit:contain;height:65%;top:9%;opacity:.45}
+.coach:after{content:'';background:linear-gradient(0deg,#060608fa,#08090a99 32%,transparent 75%)}
+.coach:hover img,.coach:focus-visible img{transform:scale(1.05);filter:none}
+.identity,.expand{position:absolute;z-index:1}
+.identity{bottom:6%;left:6%;right:5%;font:12px m;color:#ddd}
+.identity b{display:block;text-transform:uppercase;color:white;font:clamp(24px,2.3vw,46px)/1.1 a;margin:6px 0}
+.identity em,.record em,.kitLabel em,#jerseys>em{font:13px m;letter-spacing:.05em;color:var(--y)}
+.expand{display:grid;place-items:center;top:13px;right:13px;background:#1117;font-size:19px}
+.record,.shirtBox{width:min(620px,94vw);max-height:90dvh;overscroll-behavior:contain}
+.record h2,.shirtBox h2{max-width:none;font:clamp(26px,3.2vw,46px)/1.15 a;margin:7px 0}
+.profileHead img{width:24%;aspect-ratio:1;object-fit:cover}
+.profileHead img.badge{object-fit:contain}
+.profileHead{padding-right:20px}
+.record p{color:#ccc;line-height:1.55;font:15px/1.55 i}
+.record details{border-top:1px solid var(--line);padding:14px 0}
+.record summary{cursor:pointer;font:600 16px i}
+.record summary:hover{color:var(--y)}
+.record small{display:block;margin-top:5px;color:var(--y);font:12px/1.6 m}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#090a0c;margin:22px 0;padding:14px;text-align:center;font:26px a}
+#jerseys{height:calc(100dvh - var(--h));overflow:auto;outline:none;animation:appear .4s both;background:#090a0b;scrollbar-color:#454649 #111}
+#jerseys>em{display:flex;gap:10px;align-items:center;margin-bottom:12px;text-transform:uppercase}
+#jerseys>em img{height:34px;width:34px;object-fit:contain}
+#jerseys p{color:#bbb;font:14px/1.5 i;margin-bottom:0}
+.filters{position:sticky;top:0;background:#090a0bf7;z-index:2;padding:3vh 0 2vh;gap:8px}
+.filters output{margin-left:auto}
+.kitGrid{grid-template-columns:repeat(auto-fill,minmax(min(225px,19vw),1fr));row-gap:28px}
+.kitGrid button{display:block;padding:0;text-align:left;white-space:normal}
+.fabric{background:radial-gradient(#fff,#e2e2de);display:grid;place-items:center;overflow:hidden;aspect-ratio:1}
+.fabric>*{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s}
+.kitGrid button:hover .fabric>*{transform:scale(1.07)}
+.kitLabel{justify-content:space-between;margin:12px 0 0;font:18px a;text-transform:uppercase;gap:6px}
+.kitLabel em{font-size:12px}
+.shirtBox{text-align:center;padding:18px}
+.shirtBox .fabric{width:min(100%,55dvh);margin:auto}
+.shirtBox .x,.record .x{z-index:5;background:#111d;border-radius:50%;width:38px;height:38px}
+.kitNav{justify-content:space-between;margin:14px 0 0}
+.kitNav button{flex-shrink:0}
+.kitNav h2{font-size:clamp(18px,2vw,30px)}
+@media(max-width:740px){
+ .managerBar{flex-wrap:wrap;gap:10px}.managerBar input{order:3;width:100%;font-size:16px}
+ .coachGrid,.kitGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .managers,#jerseys{padding-inline:4vw}.coach{height:clamp(210px,32vh,320px)}
+ .identity b{font-size:21px}.identity em,.kitLabel em{font-size:11px}
+ .expand{width:30px;height:30px;top:7px;right:7px}
+ .filters{flex-wrap:wrap;gap:6px}.filters select{min-width:0;font-size:12px;padding:10px 4px;flex:1}
+ .filters output{font-size:11px;width:100%}.kitLabel{flex-wrap:wrap;font-size:16px;margin:8px 0 12px}
+ .record{padding:20px}.record em{font-size:11px}.kitNav{gap:7px}
+}
+#jerseys:not([hidden]){display:grid;grid-template-columns:30% 70%;grid-template-rows:minmax(340px,1fr) auto;background:radial-gradient(ellipse at 66% 38%,#393b3f 0,#17191c 35%,#090a0c 72%);padding:0 4vw 3vh;overflow-x:hidden}
+.kitIntro{align-self:center;padding-left:2vw;z-index:1}
+.kitIntro em,.kitDate small,.seasonDock>div:first-child,.kitHelp{font:13px m;text-transform:uppercase;letter-spacing:.08em;color:var(--y)}
+.kitIntro em{display:flex;align-items:center;gap:12px}
+.kitIntro img{height:40px;width:40px;object-fit:contain}
+#jerseys .kitIntro h2{font:clamp(42px,min(6.5vw,10vh),134px)/1.04 a;margin:2.5vh 0 4vh}
+.kitDate b{display:block;font:clamp(34px,min(4.5vw,7vh),90px) a;margin:.5vh 0 2vh}
+.kitIntro a{display:inline-block;color:#bbb;font:12px m;margin-top:2.6vh;text-underline-offset:4px}
+.atelier{position:relative;min-width:0;isolation:isolate;overflow:hidden}
+.atelier:before{content:'';position:absolute;bottom:3%;width:65%;left:17.5%;height:9%;background:radial-gradient(ellipse,#000b,transparent 68%);z-index:-1}
+.atelier canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab;transition:opacity .18s}
+.atelier canvas:active{cursor:grabbing}
+.switching canvas{opacity:.18}
+.kitTools{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+.kitTools button{font:21px i;background:#101113ce;border:1px solid #ffffff38;border-radius:50%;width:42px;height:42px}
+.kitHelp{pointer-events:none;position:absolute;bottom:3%;left:0;width:100%;text-align:center;color:#ccc;font-size:11px}
+.seasonDock{grid-column:1/-1;padding:2vh 2vw 0;border-top:1px solid var(--line)}
+.seasonDock>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seasonDock span{font:12px i;letter-spacing:0;text-transform:none;color:#aaa;text-align:right}
+.yearStrip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-color:#555 #16171a;scrollbar-width:thin}
+.yearStrip button{font:18px a;letter-spacing:.03em;background:#18191c;border:1px solid #ffffff24;border-radius:5px;padding:12px 20px}
+.yearStrip button[aria-pressed=true]{background:var(--y);color:#08090a;border-color:var(--y)}
+@media(max-width:740px){
+ #jerseys:not([hidden]){grid-template-columns:100%;grid-template-rows:auto minmax(270px,1fr) auto;background:radial-gradient(ellipse at 50% 48%,#343638,#090a0c 72%);padding-bottom:1.5vh}
+ .kitIntro{display:grid;grid-template-columns:1fr auto;padding:14px 0 0;align-items:center;gap:8px}
+ .kitIntro em{font-size:11px;gap:6px}.kitIntro img{height:24px;width:24px}
+ #jerseys .kitIntro h2{font:clamp(23px,6.4vw,36px) a;grid-row:2;margin:0}
+ .kitIntro h2 br{display:none}.kitIntro h2 br+span:before{content:' '}
+ .kitDate{grid-column:2;grid-row:2;text-align:right}.kitDate b{font-size:26px;margin:0}.kitDate small{display:none}
+ .kitIntro .paging{grid-column:2;grid-row:1;font-size:11px;gap:8px;justify-content:end}
+ .kitIntro .paging button,.kitTools button{width:32px;height:32px;font-size:20px}
+ .kitIntro a{grid-column:1/-1;font-size:10px;margin:0}
+ .kitHelp{font-size:9px;letter-spacing:0;bottom:1%}
+ .seasonDock{padding:12px 0 0}.seasonDock>div:first-child,.seasonDock span{font-size:10px}
+ .yearStrip{padding:10px 0}.yearStrip button{font-size:15px;padding:10px 15px}
+}
+
+@media(max-width:740px){#home img{height:42px;width:29px}}
