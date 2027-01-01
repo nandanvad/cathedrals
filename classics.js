@@ -1,4 +1,5 @@
-import {crest} from './clubs.js'
+import {crest,crestFallback} from './clubs.js'
+import {englishKits} from './england.js'
 import * as T from './three.module.js'
 const white='#faf9f5',ink='#11151c',gold='#e5bb54',red='#d10d28',blue='#1849ac',navy='#0c1939',sky='#22afe3'
 const catalogue=[
@@ -12,6 +13,7 @@ const catalogue=[
  ['sl-benfica',red,[[2022,white,'Emirates','adidas'],[2016,white,'Fly Emirates','adidas'],[2013,white,'MEO','adidas']]],
  ['fc-porto',white,[[2021,blue,'BETANO','NB'],[2010,blue,'meo','nike'],[2003,blue,'PT','nike']]]
 ]
+catalogue.push(...englishKits)
 export const seasons=catalogue.map(([slug,,rows])=>rows.map(([yr])=>[yr+'-'+String(yr+1).slice(-2),'','https://www.footballkitarchive.com/'+slug+'-kits/']))
 export function palette(i,y){
  const [,base,rows]=catalogue[i-3], [,neck]=rows.find(r=>r[0]===y)
@@ -19,7 +21,10 @@ export function palette(i,y){
 }
 const images={}
 export function insignia(i){
- if(!images[i])images[i]=Promise.all([crest(i),'marks/puma-logo.svg','marks/new-balance-2.svg'].map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>im)}))
+ if(!images[i])images[i]=Promise.all([crest(i),'marks/puma-logo.svg','marks/new-balance-2.svg'].map((src,j)=>{
+ const im=new Image();if(i>=12&&j===0)im.crossOrigin='anonymous';im.src=src
+ return im.decode().then(()=>im).catch(async()=>{if(i<12||j!==0)throw Error('Kit mark unavailable');const fallback=new Image();fallback.src=crestFallback(i);await fallback.decode();return fallback})
+ }))
  return images[i]
 }
 export function drawKit(i,y,back,marks){
@@ -29,7 +34,7 @@ export function drawKit(i,y,back,marks){
  const rect=(color,x=0,z=0,w=768,h=800)=>{g.fillStyle=color;g.fillRect(x,z,w,h)}
  const line=(color,w,x,z,u,v)=>{g.beginPath();g.moveTo(x,z);g.lineTo(u,v);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
  const type=(str,x,z,sz,w,color,font='Arial')=>{g.textAlign='center';g.fillStyle=color;g.font='bold '+sz+'px '+font;g.fillText(str,x,z,w)}
- rect(base)
+ rect(i===12&&y===2005?'#661e32':base)
  if(i===4&&y===2008)rect('#971338',384,0,384)
  else if(i===4||i===8||i===9||i===11||i===5&&y===2014){
   const w=i===11?103:i===4?74:y===2010?88:y===2021?38:57
@@ -54,6 +59,8 @@ export function drawKit(i,y,back,marks){
  if(i===5&&y===2020)for(let x=135;x<640;x+=8)rect('#ffaf9b20',x,0,1.3)
  for(const rev of [false,true]){
   g.save();if(rev){g.translate(768,0);g.scale(-1,1)}
+  if(i===12&&y!==2005)rect(white,0,0,128)
+  if(i===14&&y===2016)rect(navy,0,0,128)
   if([8,9].includes(i))rect(ink,0,0,128)
   if(i===11&&y!==2003)rect(blue,0,0,128)
   if(i===4&&y===2008)rect(rev?base:'#971338',0,0,128)
@@ -70,7 +77,7 @@ export function drawKit(i,y,back,marks){
  for(let x=0;x<768;x+=3)rect('#00000008',x,0,.65)
  for(let x=128;x<640;x+=6)rect('#0004',x,785,4,1)
  if(!back){
-  const color=i===11||i===7?navy:i===4&&y!==2008?white:accent
+  const color=i===12&&y!==2005?white:i===11||i===7?navy:i===4&&y!==2008?white:accent
   g.shadowColor='#0004';g.shadowBlur=3
   const a=marks[0],w=78*Math.min(1,a.width/a.height),h=78*Math.min(1,a.height/a.width)
   g.drawImage(a,507-w/2,162-h/2,w,h)
@@ -82,7 +89,7 @@ export function drawKit(i,y,back,marks){
    g.fillStyle=accent;g.fill(new Path2D('M235 152C221 177 245 168 254 167L310 152L239 180C219 186 217 169 235 152Z'))
   }else if(brand==='puma'){
    g.save();g.filter=i===8?'brightness(0) invert(1)':'none';g.drawImage(marks[1],168,137,128,66);g.restore()
-  }else type('NB',264,184,45,78,white)
+  }else type(brand==='NB'?'NB':brand==='umbro'?'◇':brand==='under-armour'?'UA':'',264,184,45,78,accent)
   if(label==='T')type('· T · ·',384,327,105,253,white,'Georgia')
   else if(label==='QATAR'||label==='Emirates'){
    type(label,384,304,65,295,color,'Georgia');type(label==='QATAR'?'A I R W A Y S':'F L Y   B E T T E R',384,337,24,210,color)
@@ -94,3 +101,4 @@ export function drawKit(i,y,back,marks){
  }
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex
 }
+

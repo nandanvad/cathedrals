@@ -1,6 +1,6 @@
 import land from './land.js'
 export const countries=[
- ['England','gb-eng',-1.5,52.7,0,1],['Spain','es',-3.7,40,3,4],['Germany','de',10.3,51,2,5],
+ ['England','gb-eng',-1.5,52.7,0,1,12,13,14,15],['Spain','es',-3.7,40,3,4],['Germany','de',10.3,51,2,5],
  ['France','fr',2.3,46.8,6,7],['Italy','it',12.6,42.7,8,9],['Portugal','pt',-8,39.5,10,11]
 ]
 const groups=Array.from({length:7},(_,index)=>({type:'MultiPolygon',coordinates:land.filter(a=>a[0]===index-1).map(a=>[a[1]])}))
@@ -106,3 +106,4 @@ export function earth(open){
  canvas.onpointerleave=()=>{if(!drag)highlight(-1,false)}
  return ()=>{lon=-14;lat=38;scale=1;highlight(-1,false);hold=0;size();draw();if(!run)run=requestAnimationFrame(tick)}
 }
+
