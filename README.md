@@ -1,6 +1,6 @@
 # Cathedrals
 
-An interactive archive of 12 European football clubs, their grounds, honours, kits and people.
+An interactive archive of 16 European football clubs, their grounds, honours, kits and people.
 
 ## Run locally
 
@@ -15,3 +15,4 @@ Serve the repository root as a static site. Keep the folders alongside `index.ht
 This snapshot contains the Cathedrals V15 site files from commit `11ab712230cb0f1bf2aa2f7054c6e44516dc9b3f`. The original static directory is the repository root.
 
 See `credits.txt`, the photo credits and the bundled licence files for attribution. Third-party media and club marks remain subject to their respective rights. Verify permissions before public distribution.
+

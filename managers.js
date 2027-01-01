@@ -1,5 +1,8 @@
 import {crest} from './clubs.js'
 import coaches from './coaches.js'
+import englishCoaches from './english-coaches.js'
+import englishPhotos from './english-photos.js'
+coaches.push(...englishCoaches)
 import credits from './credits.js'
 import {competitions} from './honours.js'
 import results from './results.js'
@@ -11,7 +14,7 @@ export function showManagers(panel,club,photos,light,page){
  panel.innerHTML='<div class="managerBar"><h2>Managers</h2><input aria-label="Search managers" type="search" placeholder="Search managers"><div class="paging"><button aria-label="Previous page">‹</button><span aria-live="polite"></span><button aria-label="Next page">›</button></div></div><div class="coachGrid"></div>'
  const input=panel.querySelector('input'),grid=panel.querySelector('.coachGrid'),[prev,next]=panel.querySelectorAll('button')
  const simplify=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- const image=key=>key?'<img class=face src="archive/'+key+'.'+(imageFormats[key]||'jpg')+'" alt="">':'<img class=badge alt="" src="'+crest(club)+'">'
+ const image=key=>englishPhotos[key]?'<img class=face src="'+englishPhotos[key][3]+'" alt="" data-photo-fallback="'+crest(club)+'">':key?'<img class=face src="archive/'+key+'.'+(imageFormats[key]||'jpg')+'" alt="">':'<img class=badge alt="" src="'+crest(club)+'">'
  function details([name,start,end,key,stats,wins,summary]){
   const bio=summary||photos.find(x=>x[1]===name&&x[0].startsWith(start.slice(-4)))?.[2]
   const groups={}
@@ -25,11 +28,12 @@ export function showManagers(panel,club,photos,light,page){
   (stats.length?'<div class=stats>'+stats.map((n,i)=>'<div>'+n+'<small>'+['Played','Won','Drawn','Lost'][i]+'</small></div>').join('')+'</div>':'')+
   '<h3>'+'Honours'+' · '+wins.length+'</h3>'+
   (wins.length?Object.entries(groups).map(([type,keys])=>'<details><summary>'+keys.length+'× '+competitions[type]+'<small>'+keys.map(k=>k.slice(-4)).join(' · ')+'</small></summary>'+keys.map(k=>{
-    const [team,score,venue,note]=results[club][k]
+    const record=results[club][k];if(!record)return '<p><em>'+k.slice(-4)+'</em> · Confirmed honour; match details not yet archived.</p>'
+    const [team,score,venue,note]=record
     return '<p><em>'+k.slice(-4)+'</em> · '+score+' '+(score==='★'?' ':score==='1st'||/pts/.test(score)?' · Runners-up ':' vs ')+team+'<br>'+[venue,note].filter(Boolean).join(' · ')+'</p>'
   }).join('')+'</details>').join(''):'<p>'+'No honours recorded here for this spell.'+'</p>')+'<div class=byline></div>'
-  if(credits[key]){
-   const [url,author,lic,...other]=credits[key],line=light.querySelector('.byline')
+  if(englishPhotos[key]||credits[key]){
+   const [url,author,lic,...other]=(englishPhotos[key]?englishPhotos[key].slice(0,3):credits[key]),line=light.querySelector('.byline')
    const links=[[author||'Photograph',url],['Licence',lic]]
    for(let i=0;i<other.length;i+=2)links.push([other[i+1]||'Photograph',other[i]])
    for(const [text,href] of links){
@@ -53,3 +57,4 @@ export function showManagers(panel,club,photos,light,page){
  if(club>2)panel.querySelector('.managerBar').insertAdjacentHTML('afterend','<p class="scope">'+coaches[club].length+' spells · League and cup honours</p>')
  input.oninput=()=>paint(0);paint(0)
 }
+

@@ -1,5 +1,5 @@
 import {countries,earth} from './globe.js'
-import {clubs,crest} from './clubs.js'
+import {clubs,crest,crestFallback} from './clubs.js'
 import {closeKits,showKits} from './kits.js'
 import {showArchive,closeArchive} from './archive.js'
 import {displayHall,closeHall} from './honours.js'
@@ -36,7 +36,7 @@ function change(n,neutral=false){
  id=(n+data.length)%data.length;d=data[id];model=ground(neutral?3:id>=3?id+1:id);$('main h1').classList.toggle('longName',id>2&&d[1].length>11);scene.add(model.root)
  $('#club').textContent=d[0];$('main h1').innerHTML=id===2?'Westfalen<wbr>stadion':d[1];$('#city').replaceChildren($('#city svg'),d[2])
  $('dl').innerHTML='<dt>Opened</dt><dd>'+d[3]+'</dd><dt>Capacity</dt><dd>'+d[4]+'</dd>'
- $('small').innerHTML='<b>'+String(id+1).padStart(2,'0')+'</b> / 12'
+ $('small').innerHTML='<b>'+String(id+1).padStart(2,'0')+'</b> / '+data.length
  $('#labels').innerHTML=d[5].map(([t])=>'<button class=tag>'+t+'</button>').join('')
  tags=neutral?[]:all('.tag');tags.forEach((el,i)=>el.onclick=()=>focus(i));angle=.27;zoom=.81;reset()
 }
@@ -92,7 +92,15 @@ views.forEach((b,i)=>b.onclick=()=>reset(!!i))
 controls.forEach((b,i)=>b.onclick=[()=>magnify(1.2),()=>magnify(1/1.2),()=>reset(),()=>{hide=!hide;b.classList.toggle('active',hide);dirty=true},()=>document.fullscreenElement?document.exitFullscreen():(document.documentElement.requestFullscreen?.()||Promise.reject()).catch(()=>{document.body.classList.toggle('expanded');size()})][i])
 all('.step button').forEach((b,i)=>b.onclick=()=>{change(id+2*i-1);current=id;history.replaceState({club:id},'')})
 dlg.onclick=p=>{if(p.target===dlg&& !dlg.matches(':hover'))dlg.close()}
-const body=document.body,crowd=$('#crowd'),audioButton=$('#audio'),reel=$('#reel'),logos=all('#reel button'),dots=all('#selectNav i')
+document.addEventListener('error',event=>{
+ const im=event.target
+ if(im instanceof HTMLImageElement){
+  const id=Array.from({length:data.length-12},(_,i)=>i+12).find(i=>im.src===crest(i))
+  if(id!==undefined)im.src=crestFallback(id)
+ }
+},true)
+const body=document.body,crowd=$('#crowd'),audioButton=$('#audio'),reel=$('#reel')
+let logos=[],dots=[]
 let current=0,muted=false,transitionTime=0
 function play(){
  if(!muted&&!body.classList.contains('inside'))crowd.play().catch(()=>{})
@@ -113,33 +121,56 @@ function showWorld(){
  leaveGallery();dlg.close();body.className='choose world';$('main').inert=true;$('#earth').hidden=false;startEarth();play()
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
 }
+const clubList=()=>countries[region].slice(4)
+const glows=['#580d1e99','#751e0a88','#67520088','#42387d88','#34208488','#94122a77','#13256b88','#074a5988','#71071d88','#07177788','#870d1588','#12337588','#88142a99','#163c9e99','#317da999','#8e9db166']
 function rotate(n){
- const pair=countries[region].slice(4)
  current=n
- logos.forEach((b,i)=>{
-  b.setAttribute('aria-label',data[pair[i]][0]);b.querySelector('img').src=crest(pair[i]);b.tabIndex=pair[i]===current?0:-1
-  b.classList.toggle('center',pair[i]===current);dots[i].classList.toggle('on',pair[i]===current)
+ const list=clubList()
+ logos.forEach((button,i)=>{
+  button.tabIndex=list[i]===current?0:-1
+  button.classList.toggle('center',list[i]===current)
+  button.setAttribute('aria-current',String(list[i]===current))
+  dots[i].classList.toggle('on',list[i]===current)
  })
  $('#region em').textContent=countries[region][0]+' · Choose your club'
- $('#selection').style.setProperty('--glow',['#580d1e99','#751e0a88','#67520088','#42387d88','#34208488','#94122a77','#13256b88','#074a5988','#71071d88','#07177788','#870d1588','#12337588'][current])
+ $('#selection').style.setProperty('--glow',glows[current])
 }
-const pairIndex=()=>Number(current===countries[region][5])
-const extent=()=>reel.scrollWidth-reel.clientWidth
+function buildReel(){
+ const list=clubList()
+ reel.replaceChildren(...list.map((id,i)=>{
+  const b=document.createElement('button'),im=new Image()
+  b.setAttribute('aria-label',data[id][0]);im.alt='';im.src=crest(id)
+  im.onerror=()=>{im.onerror=null;im.src=crestFallback(id)}
+  b.append(im);b.onclick=p=>{
+   if(blocked&&p.detail)return
+   play();if(pairIndex()===i)visit(current);else slide(i)
+  }
+  return b
+ }))
+ const nav=$('#selectNav span')
+ nav.replaceChildren(...list.map(()=>document.createElement('i')))
+ logos=all('#reel button');dots=all('#selectNav i')
+}
+const pairIndex=()=>Math.max(0,clubList().indexOf(current))
+const extent=()=>Math.max(0,reel.scrollWidth-reel.clientWidth)
+const lastIndex=()=>Math.max(0,clubList().length-1)
+const nearestIndex=()=>Math.max(0,Math.min(lastIndex(),Math.round(reel.scrollLeft/Math.max(extent(),1)*lastIndex())))
 function slide(i,animate=true){
- reel.scrollTo({left:extent()*i,behavior:animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
+ const index=Math.max(0,Math.min(lastIndex(),i))
+ reel.scrollTo({left:extent()*index/Math.max(lastIndex(),1),behavior:animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
 }
 reel.onscroll=()=>{
  if(body.className!=='choose'||!extent())return
- const i=Number(reel.scrollLeft>extent()/2)
+ const i=nearestIndex()
  if(i!==pairIndex()){
-  rotate(countries[region][4+i])
+  rotate(clubList()[i])
   if(reel.contains(document.activeElement))logos[i].focus({preventScroll:true})
  }
 }
 new ResizeObserver(()=>{if(body.className==='choose')slide(pairIndex(),false)}).observe(reel)
 function showSelection(n){
- leaveGallery();$('#earth').hidden=true;region=regionFor(n)
- dlg.close();body.className='choose';$('main').inert=true;rotate(n)
+ leaveGallery();$('#earth').hidden=true;region=Math.max(0,regionFor(n))
+ dlg.close();body.className='choose';$('main').inert=true;buildReel();rotate(n)
  slide(pairIndex(),false);transitionTime=performance.now()
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  play()
@@ -200,7 +231,7 @@ function cancelHover(){
 reel.addEventListener('pointermove',p=>{
  if(p.pointerType!=='mouse'||p.buttons||down||body.className!=='choose')return
  const box=reel.getBoundingClientRect(),x=p.clientX-box.left
- const side=x<box.width*.19?0:x>box.width*.81?1:logos.indexOf(p.target.closest('button'))
+ const idx=pairIndex(),side=x<box.width*.19?Math.max(0,idx-1):x>box.width*.81?Math.min(lastIndex(),idx+1):logos.indexOf(p.target.closest('button'))
  if(side<0||side===pairIndex())return cancelHover()
  if(hoverSide===side)return
  cancelHover()
@@ -215,16 +246,10 @@ addEventListener('blur',cancelHover)
 addEventListener('wheel',cancelHover,{passive:true})
 addEventListener('keydown',cancelHover)
 addEventListener('popstate',cancelHover)
-logos.forEach((b,i)=>b.onclick=p=>{
- if(blocked&&p.detail)return
- play()
- if(pairIndex()===i)visit(current)
- else slide(i)
-})
 reel.onpointerdown=p=>{
  blocked=false
  if(p.pointerType==='touch'||p.button!==0)return
- down={x:p.clientX,left:reel.scrollLeft}
+ down={x:p.clientX,left:reel.scrollLeft,index:pairIndex()}
 }
 reel.onpointermove=p=>{
  if(!down||!(p.buttons&1))return
@@ -235,10 +260,10 @@ reel.onpointermove=p=>{
 }
 function finishDrag(p){
  if(!down)return
- const dx=p.clientX-down.x
+ const dx=p.clientX-down.x,start=down.index
  down=null
  reel.classList.remove('dragging')
- if(blocked)slide(Math.abs(dx)>Math.min(64,extent()*.2)?Number(dx<0):pairIndex())
+ if(blocked)slide(Math.abs(dx)>Math.min(64,extent()*.2)?start+(dx<0?1:-1):nearestIndex())
 }
 reel.onpointerup=reel.onpointercancel=reel.onlostpointercapture=finishDrag
 let introY
@@ -252,7 +277,7 @@ addEventListener('wheel',p=>{
  if(reel.contains(p.target)&&Math.abs(p.deltaX)>Math.abs(p.deltaY))return
  p.preventDefault()
  const now=performance.now(),delta=Math.abs(p.deltaX)>Math.abs(p.deltaY)?p.deltaX:p.deltaY
- if(now-transitionTime>450&&now-wheelEnd>140&&Math.abs(delta)>1)slide(Number(delta>0))
+ if(now-transitionTime>450&&now-wheelEnd>140&&Math.abs(delta)>1)slide(pairIndex()+(delta>0?1:-1))
  wheelEnd=now
 },{passive:false})
 onkeydown=p=>{
@@ -262,7 +287,7 @@ onkeydown=p=>{
  if(p.target.closest('button')&&['Enter',' '].includes(p.key))return
  if(body.className==='intro'&&['ArrowDown','Enter','PageDown',' '].includes(p.key)){p.preventDefault();enter()}
  else if(body.className==='choose'){
- if(p.key==='ArrowRight'||p.key==='ArrowLeft'){p.preventDefault();slide(Number(p.key==='ArrowRight'))}
+ if(p.key==='ArrowRight'||p.key==='ArrowLeft'){p.preventDefault();slide(pairIndex()+(p.key==='ArrowRight'?1:-1))}
  if(p.key==='Enter'||p.key===' '){p.preventDefault();visit(current)}
  }
 }
@@ -274,3 +299,4 @@ else intro()
 draw();document.fonts.ready.then(()=>dirty=true)
 
 window.finishKickoff()
+

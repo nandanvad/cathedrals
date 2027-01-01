@@ -1,4 +1,5 @@
-export const crest=i=>i<3?['lfc','mufc','bvb'][i]+'.svg':[86,83,132,160,176,103,110,1929,437][i-3]+'.png'
+import {englishClubs,englishCrests,englishColours,englishAbbreviations} from './england.js'
+export const crest=i=>i>=12?englishCrests[i-12]:i<3?['lfc','mufc','bvb'][i]+'.svg':[86,83,132,160,176,103,110,1929,437][i-3]+'.png'
 export const clubs=[
  ['Real Madrid','Santiago Bernabéu','Madrid, Spain','1947','83,186',[
  ['Castellana','The stadium’s west side runs along the Paseo de la Castellana. Its curved steel skin wraps around the corner towers.'],
@@ -46,3 +47,7 @@ export const clubs=[
  ['East stand','The long roof reaches over the upper seats. Blue tiles connect the stadium to Porto’s architectural traditions.'],
  ['North stand','The two long stands rise above the ends. The ground staged the opening match of Euro 2004 and the 2021 Champions League final.']]]
 ]
+
+
+clubs.push(...englishClubs)
+export const crestFallback=i=>i<12?crest(i):'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect x="12" y="12" width="176" height="176" rx="88" fill="'+englishColours[i-12]+'"/><circle cx="100" cy="100" r="82" fill="none" stroke="#fff" stroke-width="3"/><text x="100" y="114" fill="'+(i===14||i===15?'#122540':'#fff')+'" font-family="Arial,sans-serif" font-size="43" font-weight="bold" text-anchor="middle">'+englishAbbreviations[i-12]+'</text></svg>')

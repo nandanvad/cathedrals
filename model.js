@@ -38,7 +38,7 @@ plane(116,80,c=>{
  arc(0,0,9.15);arc(0,0,.22)
  for(let s of [-1,1]){c.scale(-1,1);c.strokeRect(36,-20.16,16.5,40.32);c.strokeRect(47,-9.16,5.5,18.32);arc(41.5,0,.2);arc(41.5,0,9.15,2.22,4.06);arc(52.5,34,1,Math.PI,4.71);arc(52.5,-34,1,1.57,3.14)}
 },.03)
-const white=0xf5f6f6,steel=0xbfc3c6,dark=0x202126,red=id>=4?[0x263b92,0x9a1838,0xdc172c,0x0b347c,0x52abd5,0xbf1012,0x1159b2,0xd51425,0x1654ab][id-4]:id===3?0xffcb48:id===2?0xffcd09:0xe1122d
+const white=0xf5f6f6,steel=0xbfc3c6,dark=0x202126,red=id>=4?[0x263b92,0x9a1838,0xdc172c,0x0b347c,0x52abd5,0xbf1012,0x1159b2,0xd51425,0x1654ab,0xcf142c,0x1847b1,0x6cabdd,0xe8edf1][id-4]:id===3?0xffcb48:id===2?0xffcd09:0xe1122d
 for(let s of [-1,1]){
  for(let z of [-3.66,3.66])box(s*52.5,1.25,z,.22,2.5,.22,white)
  box(s*52.5,2.5,0,.22,.22,7.55,white)
@@ -52,7 +52,8 @@ if(id>=4){
  const [seat,skin,power,rows,cover]=[
  [0x254ca5,0xb7c1cb,.58,43,21],[0x203996,0x9c9996,.78,41,0],[0xcf1229,0xf14155,.66,38,22],
  [0x12357c,0xb2afae,.75,33,14],[0x4798c3,0xf1f2f4,.76,36,19],[0xb21b21,0x9d9997,.31,42,23],
- [0x1159b2,0x9d9997,.31,42,23],[0xd51425,0xdbdfe6,.72,36,21],[0x1654ab,0xc5d0d5,.7,32,19]
+ [0x1159b2,0x9d9997,.31,42,23],[0xd51425,0xdbdfe6,.72,36,21],[0x1654ab,0xc5d0d5,.7,32,19],
+ [0xcd1530,0xd9dbde,.68,38,21],[0x1646ad,0xbec0c7,.36,30,17],[0x6cabdd,0xced3d9,.74,37,22],[0xe8edf1,0xa5bacd,.73,39,23]
  ][k]
  const P=(a,r,y)=>{
   let c=Math.cos(a),s=Math.sin(a)
@@ -65,16 +66,16 @@ if(id>=4){
    const a=sector+(t-32)*Math.PI/128,b=a+Math.PI/128
    const light=.72+.28*Math.sin(a+1.4)
    function strip(r,h,R,H,c,f=1,dy=0){face(P(a,r,h),P(b,r,h+dy),P(b,R,H+dy),P(a,R,H),c,f)}
-   const count=milan&&side===2?27:k===8&&end?18:rows
+   const count=milan&&side===2?27:k===8&&end?18:k===10?[27,32,38,21][side]:k===11&&side===3?46:k===12&&side===1?47:rows
    const colour=milan?[0xb32b27,0x2953ab,0xeb8c3d,0x308651][side]:seat
    for(let j=0;j<count;j++){
-    const r=-3+j*.72,h=1+j*.57+(j>=14?2:0)+(j>=27?2:0)
+    const r=-3+j*.72,h=1+j*.57+(k===12&&side===1?0:(j>=14?2:0)+(j>=27?2:0))
     const c=t%8===0?0xb8babe:k===1&&Math.floor(t/7)%2?0x931136:k===3&&j===14?0xef233a:colour
     strip(r,h,r+.72,h,c,j%2?.94:.74);strip(r+.72,h,r+.72,h+.58,c,.5)
-    if(j===13||j===26){strip(r+.72,h+.58,r+.72,h+2.58,dark,.9);strip(r+.7,h+1.9,r+.7,h+2.21,white)}
+    if((j===13||j===26)&&!(k===12&&side===1)){strip(r+.72,h+.58,r+.72,h+2.58,dark,.9);strip(r+.7,h+1.9,r+.7,h+2.21,white)}
    }
    const height=1+count*.57+(count>14?2:0)+(count>27?2:0),radius=-3+count*.72
-   const wave=z=>k===4?6*Math.cos(4*z)+3*Math.cos(2*z):k===7?4*Math.cos(4*z):k===8?2*Math.sin(2*z):0
+   const wave=z=>k===9?2*Math.cos(2*z):k===11?3*Math.cos(2*z):k===12?2*Math.sin(z):k===4?6*Math.cos(4*z)+3*Math.cos(2*z):k===7?4*Math.cos(4*z):k===8?2*Math.sin(2*z):0
    const H=height+4+wave(a),diff=wave(b)-wave(a)
    strip(radius,0,radius,height,0x353943,light)
    if(k===2){
@@ -210,3 +211,4 @@ for(let i=0;i<4;i++){
 }
 return {root,stands,anchors}
 }
+

@@ -1,8 +1,10 @@
 import continental from './continental.js'
 import {crest} from './clubs.js'
 import results from './results.js'
+import {englishRecords,englishResults,englishSources} from './england.js'
 import {renderCup} from './silver.js'
 export const competitions={
+ conference:'UEFA Conference League',fullmembers:'Full Members’ Cup',playoff:'Third-tier play-off',southern:'Southern League',
  laliga:'La Liga',seriea:'Serie A',italian:'Italian Football Championship',ligueone:'Ligue 1',amateur:'French amateur championship',primeira:'Primeira Liga',serieb:'Serie B',division:'French Division 2',
  essuper:'Supercopa de España',frsuper:'Trophée des Champions',itsuper:'Supercoppa Italiana',ptsuper:'Supertaça Cândido de Oliveira',global:'FIFA Intercontinental Cup',latin:'Latin Cup',fairs:'Inter-Cities Fairs Cup',eva:'Copa Eva Duarte',campeonato:'Campeonato de Portugal',toto:'UEFA Intertoto Cup',mitropa:'Mitropa Cup',
  rey:'Copa del Rey',esp:'Copa de la Liga',liga:'DFB / DFL-Ligapokal',france:'Coupe de France',ligue:'Coupe de la Ligue',italia:'Coppa Italia',taca:'Taça de Portugal',tlg:'Taça da Liga',
@@ -13,7 +15,8 @@ const records=[
  {champions:'1968 1999 2008',league:'1908 1911 1952 1956 1957 1965 1967 1993 1994 1996 1997 1999 2000 2001 2003 2007 2008 2009 2011 2013',fa:'1909 1948 1963 1977 1983 1985 1990 1994 1996 1999 2004 2016 2024',carabao:'1992 2006 2009 2010 2017 2023',europa:'2017',winners:'1991',super:'1991',world:'2008',inter:'1999',shield:'1908 1911 1952 1956 1957 1965* 1967* 1977* 1983 1990* 1993 1994 1996 1997 2003 2007 2008 2010 2011 2013 2016',second:'1936 1975'},
  {champions:'1997',german:'1956 1957 1963 1995 1996 2002 2011 2012',pokal:'1965 1989 2012 2017 2021',winners:'1966',inter:'1997',dfl:'1989 1995 1996 2013 2014 2019',west:'1948 1949 1950 1953 1956 1957',westcup:'1947'}
 ]
-records.push(...continental.map(row=>({...row})))
+records.push(...continental.map(row=>({...row})),...englishRecords)
+results.push(...englishResults)
 for(const id of [8,9]){
  const record=records[id]
  record.seriea=record.italian+' '+record.seriea
@@ -29,6 +32,7 @@ function render(){
 const detail=document.createElement('div')
 detail.className='result';viewer.append(detail)
 function showResult(win){
+ if(!win.result){detail.innerHTML='<div class=resultType>Confirmed honour</div><div class=match><span>'+win.club+'</span><b>'+win.year.replace('*','')+'</b></div><div class=venue>Match details not yet archived.</div><a class=byline target=_blank rel=noopener href="'+englishSources[win.clubId-12]+'">Club honours record ↗</a>';return}
  const [other,score,venue,note]=win.result
  const league=score.endsWith('pts')||score==='1st'
  const label=score==='★'?'Automatic award':league?'League champions':note.startsWith('On aggregate')?'Two-leg final':win.key==='shield'?'Shield match':'Final'
@@ -54,9 +58,9 @@ export function displayHall(id,club){
  const shelves=Object.entries(records[id]).map(([type,list])=>{
  let years=list.split(' '),name=type==='seriea'?'Serie A / Italian championships':competitions[type]
  return '<div class=shelf><div class=heading><h2>'+name+'</h2><b>'+years.length+'×</b></div><div class=cups>'+years.map(year=>{
- let key=type==='amateur'?'division':type==='league'&&+year>=1993?'prem':type
+ let key=type==='conference'?'europa':type==='fullmembers'?'fa':type==='playoff'||type==='southern'?'second':type==='amateur'?'division':type==='league'&&+year>=1993?'prem':type
  const result=results[id][(type==='seriea'&&+year<1929?'italian':type)+parseInt(year)]
- wins.push({type:key,name:type==='seriea'?(+year<1929?competitions.italian:'Serie A'):name,year,club,key:type,result})
+ wins.push({type:key,name:type==='seriea'?(+year<1929?competitions.italian:'Serie A'):name,year,club,clubId:id,key:type,result})
  return '<button class=cup data-win="'+(wins.length-1)+'" aria-label="Inspect '+name+' '+year+' in 3D"><img alt=""><span>'+year+'</span></button>'
  }).join('')+'</div>'+(list.includes('*')?'<p>* Shared title</p>':'')+'</div>'
  }).join('')
@@ -88,3 +92,4 @@ canvas.onpointermove=p=>{if(drag){angle+=(p.clientX-drag[0])*.013;pitch=Math.max
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;render()}
 viewer.onkeydown=p=>{if(p.key==='ArrowLeft'||p.key==='ArrowRight'){angle+=p.key==='ArrowLeft'?-.2:.2;render()}}
 addEventListener('resize',render)
+

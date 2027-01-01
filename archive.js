@@ -1,4 +1,6 @@
 import foreignStories from './foreignStories.js'
+import {englishStories,englishSources} from './england.js'
+import englishPhotos from './english-photos.js'
 import {crest} from './clubs.js'
 import {showManagers} from './managers.js'
 import legends from './legends.js'
@@ -77,6 +79,9 @@ stories.forEach(([, ,players],team)=>players.forEach((player,i)=>{
  player[3]='play'+team+'_'+i
  player[4]=player[1]
 }))
+stories.push(...englishStories)
+for(const [key,[url,author,lic]] of Object.entries(englishPhotos))credits[key]=[url,author,lic]
+const photoSrc=key=>englishPhotos[key]?.[3]||'archive/'+key+'.jpg'
 const page=document.querySelector('#archive'),light=document.querySelector('dialog')
 let club,group,photos,index
 function openImage(n){
@@ -85,7 +90,7 @@ function openImage(n){
  while(!photos[index][3])index=(index+photos.length+step)%photos.length
  const [,,,key,caption]=photos[index], [src,author,lic]=credits[key]
  light.className=group===2?'photoBox playerPhoto':'photoBox'
- light.innerHTML='<button class=x aria-label="Close photograph">×</button><img src="archive/'+key+'.jpg" alt=""><div class="photoNav"><button aria-label="Previous photograph">‹</button><div><strong></strong><div class=byline><a target="_blank" rel="noopener">Source</a> · <a target="_blank" rel="noopener">Licence</a></div></div><button aria-label="Next photograph">›</button></div>'
+ light.innerHTML='<button class=x aria-label="Close photograph">×</button><img src="'+photoSrc(key)+'" alt=""><div class="photoNav"><button aria-label="Previous photograph">‹</button><div><strong></strong><div class=byline><a target="_blank" rel="noopener">Source</a> · <a target="_blank" rel="noopener">Licence</a></div></div><button aria-label="Next photograph">›</button></div>'
  light.querySelector('strong').textContent=caption
  light.querySelector('img').alt=caption
  let [source,license]=light.querySelectorAll('a')
@@ -110,7 +115,7 @@ function arrangePlayers(){
   row.className='playerRow'
   const batch=cards.slice(i,i+columns)
   batch.forEach((card,j)=>{
-   const [w,h]=playerSizes[club][i+j]
+   const [w,h]=playerSizes[club]?.[i+j]||[720,720]
    const img=card.querySelector('img')
    img.width=w;img.height=h
    card.style.flex=w/h+' 1 0%'
@@ -128,12 +133,13 @@ function paint(tab){
  let panel=page.querySelector('.chapters')
  panel.className='chapters '+(tab===1?'dugout':tab?'profiles':'timeline')
  if(tab===1){showManagers(panel,club,photos,light,page);return}
- panel.innerHTML=photos.map(([date,title,body,key,caption],i)=>'<div class="moment"><button class="print" aria-label="Enlarge photograph · '+caption+'"><img loading="'+(i<2?'eager':'lazy')+'" src="'+(key?'archive/'+key+'.jpg':crest(club))+'" alt="'+caption+'"><span aria-hidden=true>＋</span></button><div class="copy"><em>'+date+'</em><h2>'+title+'</h2><p>'+body+'</p></div></div>').join('')
+ panel.innerHTML=photos.map(([date,title,body,key,caption],i)=>'<div class="moment"><button class="print" aria-label="Enlarge photograph · '+caption+'"><img loading="'+(i<2?'eager':'lazy')+'" src="'+(key?photoSrc(key):crest(club))+'" alt="'+caption+'"><span aria-hidden=true>＋</span></button><div class="copy"><em>'+date+'</em><h2>'+title+'</h2><p>'+body+'</p></div></div>').join('')
  panel.querySelectorAll('button').forEach((b,i)=>{
-  if(!photos[i][3]){b.disabled=true;b.innerHTML='<img style="object-fit:contain;padding:12%" src="'+crest(club)+'" alt="">';b.removeAttribute('aria-label')}
+  if(!photos[i][3]){b.disabled=true;b.innerHTML=club>=12?'<img class=archiveGhost alt=""><span class=archivePlaceholder aria-hidden=true>'+photos[i][0]+'</span>':'<img style="object-fit:contain;padding:12%" src="'+crest(club)+'" alt="">';b.removeAttribute('aria-label')}
   else b.onclick=()=>openImage(i)
  })
  if(tab===2)arrangePlayers()
+ if(club>=12){panel.insertAdjacentHTML('beforeend','<p class=archiveSource><a href="'+englishSources[club-12]+'" target=_blank rel=noopener>Club archive ↗</a></p>');panel.querySelectorAll('img[src^="https://upload.wikimedia.org"]').forEach(im=>im.addEventListener('error',()=>{im.style.display='none';const b=im.closest('button');if(b){b.classList.add('photoUnavailable');b.setAttribute('aria-label','Open photo source')}}))}
  page.scrollTop=0;panel.scrollTop=0
 }
 export function closeArchive(){page.hidden=true;light.close()}
@@ -143,3 +149,4 @@ export function showArchive(id,name){
  page.querySelectorAll('.archiveTabs button').forEach((b,i)=>b.onclick=()=>paint(i))
  paint(0);page.focus({preventScroll:true})
 }
+
